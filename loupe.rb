@@ -5,21 +5,21 @@
 class Loupe < Formula
   desc "Stream and drive Android devices, emulators and iOS simulators from a browser"
   homepage "https://github.com/bmcreations/loupe"
-  version "0.9.1"
+  version "0.10.0"
   license "Apache-2.0"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/bmcreations/loupe/releases/download/v0.9.1/loupe_darwin_amd64.tar.gz"
-      sha256 "281a75a4063594860c2caca6204ef079c853f03d88d6705dcb0c9264db5c8e3e"
+      url "https://github.com/bmcreations/loupe/releases/download/v0.10.0/loupe_darwin_amd64.tar.gz"
+      sha256 "7c56b8e7c32212af72181feff5a5a919b37c92cd183a03ad2df63f3021e4b801"
 
       define_method(:install) do
         bin.install "loupe"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/bmcreations/loupe/releases/download/v0.9.1/loupe_darwin_arm64.tar.gz"
-      sha256 "7e9774b898387a71e652e9412e60cd87b405c469dc3b62011071c0c2ffe1c56b"
+      url "https://github.com/bmcreations/loupe/releases/download/v0.10.0/loupe_darwin_arm64.tar.gz"
+      sha256 "63b4e98aab6c86f74ebdb8c48a9838132689c391beee9517efd8834593b3d0aa"
 
       define_method(:install) do
         bin.install "loupe"
@@ -29,15 +29,15 @@ class Loupe < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/bmcreations/loupe/releases/download/v0.9.1/loupe_linux_amd64.tar.gz"
-      sha256 "2c7c3c1a87ed059fa23a97d68c4a126e10e8e988b237b64c02437e8f4bf83185"
+      url "https://github.com/bmcreations/loupe/releases/download/v0.10.0/loupe_linux_amd64.tar.gz"
+      sha256 "24f9bfd653fcf875187f296843a2a5e949813ac9589f11776b0a5b34000578b8"
       define_method(:install) do
         bin.install "loupe"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/bmcreations/loupe/releases/download/v0.9.1/loupe_linux_arm64.tar.gz"
-      sha256 "03519c0abd026b37ebc0dc4166968c7431c880a713d91da6056aa9ebc18f1d3e"
+      url "https://github.com/bmcreations/loupe/releases/download/v0.10.0/loupe_linux_arm64.tar.gz"
+      sha256 "a2f65934bcd407f60883052cbfdbf73ad538844acbcd898de9bcdf0d3e8405f9"
       define_method(:install) do
         bin.install "loupe"
       end
