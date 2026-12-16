@@ -5,41 +5,53 @@
 class Loupe < Formula
   desc "Stream and drive Android devices, emulators and iOS simulators from a browser"
   homepage "https://github.com/bmcreations/loupe"
-  version "0.12.0"
+  version "0.13.0"
   license "Apache-2.0"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/bmcreations/loupe/releases/download/v0.12.0/loupe_darwin_amd64.tar.gz"
-      sha256 "e1cd1794166625c8e344c2e286efbc3bf7805452a9f10879ae80710caed9c898"
+      url "https://github.com/bmcreations/loupe/releases/download/v0.13.0/loupe_darwin_amd64.tar.gz"
+      sha256 "f2ab09b40bf91aeac849b3cf2157aa384f85d114004996bfd1360c265f580f60"
 
       define_method(:install) do
         bin.install "loupe"
+        if OS.mac?
+          bin.install "loupe-apksim-enc", "loupe-apksim-capture.dylib"
+        end
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/bmcreations/loupe/releases/download/v0.12.0/loupe_darwin_arm64.tar.gz"
-      sha256 "b71554b671c7cd5527ed150c49dfb3209e5cb6a71d55ad76b298a3050426f00a"
+      url "https://github.com/bmcreations/loupe/releases/download/v0.13.0/loupe_darwin_arm64.tar.gz"
+      sha256 "0373ed77c2d806512b487d31b9cabe8b4a833280e03a6fa9cce83b83c73e914b"
 
       define_method(:install) do
         bin.install "loupe"
+        if OS.mac?
+          bin.install "loupe-apksim-enc", "loupe-apksim-capture.dylib"
+        end
       end
     end
   end
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/bmcreations/loupe/releases/download/v0.12.0/loupe_linux_amd64.tar.gz"
-      sha256 "182ec5578ef19ecece0f900b7dea3b5fae9168283eeb64af862fdf5771472281"
+      url "https://github.com/bmcreations/loupe/releases/download/v0.13.0/loupe_linux_amd64.tar.gz"
+      sha256 "a01bb19668332dbf861e0950248a5facc978d3c2ae4e593e4669e8ea6209d5df"
       define_method(:install) do
         bin.install "loupe"
+        if OS.mac?
+          bin.install "loupe-apksim-enc", "loupe-apksim-capture.dylib"
+        end
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/bmcreations/loupe/releases/download/v0.12.0/loupe_linux_arm64.tar.gz"
-      sha256 "0f8520e9b35292d66824b286cdb30362e2d8d2be7a255159717ee3a07bfb01f1"
+      url "https://github.com/bmcreations/loupe/releases/download/v0.13.0/loupe_linux_arm64.tar.gz"
+      sha256 "47497f93530710331b0a3b8dc76da419cab45fa3f652422d569e65bf1f7a46e4"
       define_method(:install) do
         bin.install "loupe"
+        if OS.mac?
+          bin.install "loupe-apksim-enc", "loupe-apksim-capture.dylib"
+        end
       end
     end
   end
