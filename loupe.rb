@@ -5,13 +5,13 @@
 class Loupe < Formula
   desc "Stream and drive Android devices, emulators and iOS simulators from a browser"
   homepage "https://github.com/bmcreations/loupe"
-  version "0.16.0"
+  version "0.17.0"
   license "Apache-2.0"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/bmcreations/loupe/releases/download/v0.16.0/loupe_darwin_amd64.tar.gz"
-      sha256 "2b31cf904ddac3eb24cba3c9ee64c23eb3c5fcde02263f2b8d22ab74a5cf976f"
+      url "https://github.com/bmcreations/loupe/releases/download/v0.17.0/loupe_darwin_amd64.tar.gz"
+      sha256 "8b4dfe62f3caa4043cd0be6ab697627c2d5e41cf6bbfa1bc184e233c991afbd6"
 
       define_method(:install) do
         bin.install "loupe"
@@ -21,8 +21,8 @@ class Loupe < Formula
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/bmcreations/loupe/releases/download/v0.16.0/loupe_darwin_arm64.tar.gz"
-      sha256 "7b1ff9c61c9162012abe4da76b8d413b40c0fcf62767e5b3f2a1a26e9b6ae87c"
+      url "https://github.com/bmcreations/loupe/releases/download/v0.17.0/loupe_darwin_arm64.tar.gz"
+      sha256 "c81e33cc53bbdbf12b2075b8bc714298b142755ac328be1e8df19495d782d3b6"
 
       define_method(:install) do
         bin.install "loupe"
@@ -35,8 +35,8 @@ class Loupe < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/bmcreations/loupe/releases/download/v0.16.0/loupe_linux_amd64.tar.gz"
-      sha256 "84a7c01867ce2500e0910b7cca4248ed455bb2b2f231fdeb88c942a0507b310b"
+      url "https://github.com/bmcreations/loupe/releases/download/v0.17.0/loupe_linux_amd64.tar.gz"
+      sha256 "9584a79459ff0d9d405f00ecceb7e2f17d6bc887a1efed6ddd23bd5aeda43847"
       define_method(:install) do
         bin.install "loupe"
         if OS.mac?
@@ -45,8 +45,8 @@ class Loupe < Formula
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/bmcreations/loupe/releases/download/v0.16.0/loupe_linux_arm64.tar.gz"
-      sha256 "7b4b318ed6a8b7e5f3e74f708d415169721399c13731e24452325eff58efcec4"
+      url "https://github.com/bmcreations/loupe/releases/download/v0.17.0/loupe_linux_arm64.tar.gz"
+      sha256 "c7735857d014a6dd249c3b1fe45aad5c728c1e2e0f889e8d74bb3d3057f90a80"
       define_method(:install) do
         bin.install "loupe"
         if OS.mac?
@@ -57,19 +57,20 @@ class Loupe < Formula
   end
 
   def caveats
-    <<~EOS
-      Keep it running in the background on this Mac:
+    <<~'EOS'
+      Start it, check what Android and iOS need, connect Claude Code and
+      open it in your browser:
+        loupe setup
+      It asks before it installs or changes anything. To only start the
+      service:
         brew services start loupe
-      then open it with the token it writes on first start:
-        open "http://localhost:18456/?token=$(cat ~/Library/Caches/loupe/token)"
 
       The service answers on loopback only, in plain HTTP. A phone's browser
       needs HTTPS on an address it can reach: run loupe with -tls-cert,
       -tls-key and -addr :18456 instead (docs/getting-started.md).
 
-      Android needs adb and, for AVDs, the emulator from the Android SDK.
-      iOS simulators need simcap, built with your Xcode:
-        brew install --HEAD bmcreations/tap/simcap
+      Android emulators also need the emulator from the Android SDK, and iOS
+      simulators need Xcode.
 
       Drive a device from the shell with `loupe help`, or from an agent
       with `loupe mcp`.
